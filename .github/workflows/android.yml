@@ -1,12 +1,12 @@
 
-name: Build LOSFreeform Fix alpha03 APK
+name: Build LOSFreeform Enhanced beta01 APK
 
 on:
   workflow_dispatch:
   push:
     branches: [main, master]
     paths:
-      - 'LOSFreeform-Fix-v1.0.0-alpha03-SOURCE.zip'
+      - 'LOSFreeform-Enhanced-v1.0.0-beta01-SOURCE.zip'
       - '.github/workflows/android.yml'
 
 permissions:
@@ -19,11 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Extract alpha03 source
+      - name: Extract Enhanced source
         run: |
-          mkdir -p alpha03-source
-          unzip -q LOSFreeform-Fix-v1.0.0-alpha03-SOURCE.zip -d alpha03-source
-          test -f alpha03-source/build.sh
+          mkdir -p enhanced-source
+          unzip -q LOSFreeform-Enhanced-v1.0.0-beta01-SOURCE.zip -d enhanced-source
+          test -f enhanced-source/gradlew
+          test -f enhanced-source/app/build.gradle.kts
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6
@@ -34,28 +35,31 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android 36
+      - name: Install Android SDK 36
         run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
 
-      - name: Set up Gradle 8.13
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.13'
+      - name: Run policy tests
+        working-directory: enhanced-source
+        run: bash tests/run.sh
 
-      - name: Build LSPosed APK only
-        working-directory: alpha03-source
-        run: bash build.sh
+      - name: Build Enhanced release APK
+        working-directory: enhanced-source
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease
 
       - name: Verify APK and checksum
-        working-directory: alpha03-source
+        working-directory: enhanced-source
         run: |
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/*.apk
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/LOSFreeform-Enhanced-v1.0.0-beta01.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs dist/*.apk
           cd dist
-          sha256sum -c SHA256SUMS.txt
+          sha256sum *.apk > SHA256SUMS.txt
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: LOSFreeform-Fix-v1.0.0-alpha03-APK
-          path: alpha03-source/dist/*
+          name: LOSFreeform-Enhanced-v1.0.0-beta01-APK
+          path: enhanced-source/dist/*
           if-no-files-found: error
