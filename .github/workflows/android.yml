@@ -12,14 +12,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extract source ZIP
-        run: |
-          mkdir -p source
-          unzip -q LOSFreeform-Fix-v1.0.0-alpha01-SOURCE.zip -d source
-          chmod +x source/build.sh source/tests/run.sh
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -38,19 +33,22 @@ jobs:
         with:
           gradle-version: '8.13'
 
+      - name: Grant execute permission
+        run: chmod +x build.sh tests/run.sh
+
       - name: Build APK and Magisk ZIP
-        working-directory: source
         run: bash build.sh
 
       - name: Verify packages
-        working-directory: source
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/*.apk
           unzip -t dist/*-Magisk.zip
+          cd dist
+          sha256sum -c SHA256SUMS.txt
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: LOSFreeform-Fix-v1.0.0-alpha01
-          path: source/dist/*
+          path: dist/*
           if-no-files-found: error
