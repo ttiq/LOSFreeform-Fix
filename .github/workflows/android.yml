@@ -1,12 +1,12 @@
 
-name: Build LOSFreeform Enhanced beta02 APK
+name: Build LOSFreeform Enhanced beta03 APK
 
 on:
   workflow_dispatch:
   push:
     branches: [main, master]
     paths:
-      - 'LOSFreeform-Enhanced-v1.0.0-beta02-SOURCE.zip'
+      - 'LOSFreeform-Enhanced-v1.0.0-beta03-SOURCE.zip'
       - '.github/workflows/android.yml'
 
 permissions:
@@ -19,10 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Extract Enhanced beta02 source
+      - name: Extract Enhanced beta03 source
         run: |
           mkdir -p enhanced-source
-          unzip -q LOSFreeform-Enhanced-v1.0.0-beta02-SOURCE.zip -d enhanced-source
+          unzip -q LOSFreeform-Enhanced-v1.0.0-beta03-SOURCE.zip -d enhanced-source
           test -f enhanced-source/gradlew
           test -f enhanced-source/app/build.gradle.kts
 
@@ -52,7 +52,7 @@ jobs:
         working-directory: enhanced-source
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/LOSFreeform-Enhanced-v1.0.0-beta02.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/LOSFreeform-Enhanced-v1.0.0-beta03.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs dist/*.apk
           cd dist
           sha256sum *.apk > SHA256SUMS.txt
@@ -60,6 +60,6 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: LOSFreeform-Enhanced-v1.0.0-beta02-APK
+          name: LOSFreeform-Enhanced-v1.0.0-beta03-APK
           path: enhanced-source/dist/*
           if-no-files-found: error
