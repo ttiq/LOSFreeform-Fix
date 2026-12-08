@@ -1,0 +1,9 @@
+#!/sbin/sh
+# Standard Magisk bootstrap. Do not use as a recovery-only installer.
+umask 022
+OUTFD=$2
+ZIPFILE=$3
+[ -f /data/adb/magisk/util_functions.sh ] || { echo '! Magisk not found'; exit 1; }
+. /data/adb/magisk/util_functions.sh
+install_module
+exit 0

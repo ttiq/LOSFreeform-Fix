@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.losfreeformfix'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.losfreeformfix'
+        minSdk 36
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0-alpha01'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+    buildTypes { debug { minifyEnabled false } }
+}
+dependencies { compileOnly project(':xposed-api-stub') }

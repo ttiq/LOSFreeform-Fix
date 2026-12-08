@@ -1,0 +1,6 @@
+id=losfreeform_crossapp_fix
+name=LOSFreeform Cross-App Fix (APK installer)
+version=1.0.0-alpha01
+versionCode=1
+author=LOSFreeform Fix project
+description=Installs the independent Xposed APK only. Enable System Framework in LSPosed manually. Experimental Android 16 build.
