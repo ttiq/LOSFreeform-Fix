@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">LOS 小窗跨应用修复</string>
-    <string name="description">Android 16：LOS 小窗跨应用启动请求转到主屏幕，保留同应用和必要系统交互。实验版。</string>
+    <string name="description">Android 16：LOS 小窗跨应用启动请求转到主屏幕，保留同应用和必要系统交互。alpha02 实验版，默认诊断日志。</string>
     <string-array name="xposed_scope"><item>android</item></string-array>
 </resources>

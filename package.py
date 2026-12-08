@@ -15,12 +15,7 @@ with zipfile.ZipFile(apk) as z:
     if any(n.startswith('de/robv/android/xposed/') for n in z.namelist()):
         sys.exit('Unexpected packaged Xposed stubs.')
 out = root/'dist'; out.mkdir(exist_ok=True)
-name = 'LOSFreeform-Fix-v1.0.0-alpha01'
+name = 'LOSFreeform-Fix-v1.0.0-alpha02'
 output_apk = out/(name+'.apk'); shutil.copyfile(apk, output_apk)
-output_zip = out/(name+'-Magisk.zip')
-with zipfile.ZipFile(output_zip, 'w', zipfile.ZIP_DEFLATED) as z:
-    for p in sorted((root/'magisk').rglob('*')):
-        if p.is_file(): z.write(p, p.relative_to(root/'magisk').as_posix())
-    z.write(output_apk, 'LOSFreeform-Fix.apk')
-(out/'SHA256SUMS.txt').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in [output_apk, output_zip]), encoding='utf-8')
-print(output_apk); print(output_zip)
+(out/'SHA256SUMS.txt').write_text(f'{hashlib.sha256(output_apk.read_bytes()).hexdigest()}  {output_apk.name}\n', encoding='utf-8')
+print(output_apk)

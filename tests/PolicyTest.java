@@ -34,6 +34,17 @@ public final class PolicyTest {
         expect(true, (flags & 1) != 0, "preserve URI permission flag");
         expect(false, (flags & LaunchPolicy.LAUNCH_ADJACENT) != 0, "adjacent removed");
         expect(false, (flags & 0x08008000) != 0, "no MULTIPLE_TASK or CLEAR_TASK added");
+        expect(true, "SAME_APP".equals(LaunchPolicy.reason(browser,browser,browser,7,5,los,false,false,0)), "same-app reason");
+        expect(true, "NOT_CONFIRMED_LOS_DISPLAY".equals(LaunchPolicy.reason(browser,browser,drive,7,5,"other.owner",false,false,0)), "unknown-owner reason");
+        expect(true, "ACTIVITY_RESULT".equals(LaunchPolicy.reason(browser,browser,drive,7,5,los,true,false,0)), "result reason");
+        expect(true, "UNKNOWN_DISPLAY".equals(LaunchPolicy.reason(browser,browser,drive,-1,5,los,false,false,0)), "unknown display reason");
+        expect(true, LaunchPolicy.allowInferredSource(1,true,-1,7), "unique caller top");
+        expect(true, LaunchPolicy.allowInferredSource(1,true,7,7), "same explicit display");
+        expect(false, LaunchPolicy.allowInferredSource(2,true,-1,7), "ambiguous caller top");
+        expect(false, LaunchPolicy.allowInferredSource(1,false,-1,7), "unknown display owner");
+        expect(false, LaunchPolicy.allowInferredSource(1,true,0,7), "explicit primary display");
+        expect(false, LaunchPolicy.allowInferredSource(1,true,8,7), "explicit other display");
+        expect(false, LaunchPolicy.allowInferredSource(0,true,-1,7), "no caller match");
         System.out.println("PASS: " + count + " policy assertions");
     }
 }
